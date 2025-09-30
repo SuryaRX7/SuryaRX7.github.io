@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pameran Batik Indonesia</title>
+
+<!-- 🎯 GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* === RESET & BASE === */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;    /* ✨ body pakai Poppins */
+  color:#4a3b28;
+  scroll-behavior:smooth;
+  background:#fff8dc;
+}
+a{text-decoration:none;color:inherit;}
+
+/* === MOTIF BATIK BG === */
+.batik-bg{
+  background-image:url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjZGU5YjYyIi8+PHBhdGggZD0iTTAgMEw0MCA0ME0wIDQwTDQwIDAiIHN0cm9rZT0iI2M3ODI0MiIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+");
+  background-size:40px 40px;
+}
+
+/* === NAVBAR === */
+header{
+  position:fixed;top:0;left:0;right:0;
+  background:rgba(222,155,98,0.95);
+  backdrop-filter:blur(8px);
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  z-index:1000;
+  padding:15px 8%;
+  display:flex;justify-content:space-between;align-items:center;
+}
+header h1{
+  font-family:'Merriweather',serif;    /* ✨ judul pakai Merriweather */
+  font-size:1.8rem;font-weight:700;
+  color:#fff8dc;text-shadow:0 1px 2px rgba(0,0,0,0.3);
+}
+header nav a{
+  margin-left:25px;font-weight:600;color:#fff8dc;
+  transition:color .3s;
+}
+header nav a:hover{color:#ffe4b5;}
+
+/* === BANNER === */
+.banner{
+  padding:120px 8% 80px;
+  text-align:center;
+  background:linear-gradient(135deg,#d2691e 0%,#a0522d 100%);
+}
+.banner h2{
+  font-family:'Merriweather',serif;
+  font-size:3rem;font-weight:800;color:#fff8dc;margin-bottom:15px;
+  text-shadow:0 2px 4px rgba(0,0,0,0.3);
+}
+.banner p{font-size:1.1rem;max-width:700px;margin:auto;color:#fff8dc;}
+
+/* === SECTION === */
+section{padding:80px 8%;}
+h2.section-title{
+  font-family:'Merriweather',serif;
+  font-size:2.4rem;color:#7b4b2a;font-weight:700;
+  text-align:center;margin-bottom:40px;
+  text-shadow:0 1px 2px rgba(0,0,0,0.15);
+}
+p.section-text{
+  max-width:900px;margin:0 auto 20px;text-align:center;
+  line-height:1.7;font-size:1.1rem;
+}
+
+/* === GALERI === */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;margin-top:40px;
+}
+.card{
+  background:#fff8dc;border-radius:18px;overflow:hidden;
+  border:3px solid #c07b3b;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  transition:transform .3s,box-shadow .3s;
+  cursor:pointer;
+}
+.card img{width:100%;height:320px;object-fit:cover;}
+.card-content{padding:20px;}
+.card h3{
+  font-family:'Merriweather',serif;
+  font-size:1.4rem;color:#a0522d;margin-bottom:10px;
+}
+.card p{font-size:0.95rem;color:#5a4632;line-height:1.5;}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* === KONTAK === */
+#kontak{background:#f5e0b7;}
+.kontak-wrap{
+  display:flex;flex-wrap:wrap;gap:30px;align-items:flex-start;
+  margin-top:40px;
+}
+.map{
+  flex:1 1 350px;min-height:300px;border:0;
+  border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+.kontak-info{
+  flex:1 1 300px;background:#fff8dc;padding:30px;
+  border-radius:16px;border:3px solid #c07b3b;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+.kontak-info h3{
+  font-family:'Merriweather',serif;
+  font-size:1.8rem;color:#a0522d;margin-bottom:15px;
+}
+.kontak-info p{margin-bottom:10px;font-size:1rem;color:#4a3b28;line-height:1.6;}
+
+/* === MODAL === */
+.modal-bg{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.6);
+  display:none;justify-content:center;align-items:center;
+  padding:20px;z-index:2000;
+}
+.modal{
+  background:rgba(255,248,220,0.97);
+  backdrop-filter:blur(10px);
+  max-width:700px;width:100%;
+  border-radius:20px;padding:30px;position:relative;
+  border:4px solid #c07b3b;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+  animation:pop .3s ease;
+}
+@keyframes pop{from{transform:scale(0.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal img{width:100%;border-radius:14px;margin-bottom:20px;}
+.modal h3{
+  font-family:'Merriweather',serif;
+  font-size:2rem;color:#a0522d;margin-bottom:15px;
+}
+.modal p{font-size:1.05rem;color:#4a3b28;line-height:1.7;}
+.close-btn{
+  position:absolute;top:10px;right:20px;
+  font-size:2rem;color:#a0522d;cursor:pointer;font-weight:bold;
+  transition:transform .3s;
+}
+.close-btn:hover{transform:rotate(90deg);}
+
+/* === FOOTER === */
+footer{
+  background:#a0522d;color:#fff8dc;
+  text-align:center;padding:20px;
+  border-top:6px double #c07b3b;
+}
+
+/* === RESPONSIVE === */
+@media(max-width:768px){
+  .banner h2{font-size:2.4rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+  <h1>✨ Batik Indonesia</h1>
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#sejarah">Sejarah</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<!-- Banner -->
+<div class="banner batik-bg">
+  <h2>Pameran Batik Nusantara</h2>
+  <p>Merayakan keindahan dan filosofi batik Indonesia dari berbagai daerah.</p>
+</div>
+
+<!-- Tentang -->
+<section id="tentang" class="batik-bg">
+  <h2 class="section-title">Tentang Batik Indonesia</h2>
+  <p class="section-text">
+    Batik adalah warisan budaya Indonesia yang diakui oleh UNESCO sebagai Karya Agung Warisan Budaya Lisan dan Nonbendawi Manusia.
+    Motif batik mencerminkan filosofi, tradisi, dan nilai kehidupan masyarakat Indonesia.
+  </p>
+</section>
+
+<!-- Sejarah -->
+<section id="sejarah" class="batik-bg">
+  <h2 class="section-title">Sejarah Batik Indonesia</h2>
+  <p class="section-text">
+    Batik telah berkembang sejak zaman kerajaan di Jawa, digunakan sebagai simbol status dan upacara adat.
+    Dari Yogyakarta, Solo, hingga Pekalongan, setiap daerah memiliki motif unik yang sarat makna.
+  </p>
+</section>
+
+<!-- Galeri -->
+<section id="galeri" class="batik-bg">
+  <h2 class="section-title">Galeri Batik</h2>
+  <div class="gallery">
+    <div class="card" onclick="openModal(0)">
+      <img src="https://i.imgur.com/FoQeVll.jpeg" alt="Batik Bali">
+      <div class="card-content">
+        <h3>Batik Bali</h3>
+        <p>Batik Bali lahir di Pulau Dewata dan memadukan mitologi Hindu, flora tropis, serta pola upacara adat...</p>
+      </div>
+    </div>
+    <div class="card" onclick="openModal(1)">
+      <img src="https://i.imgur.com/L3rFcpd.jpeg" alt="Batik Fauna">
+      <div class="card-content">
+        <h3>Batik Fauna</h3>
+        <p>Batik Fauna menonjolkan hewan Nusantara sebagai motif utama...</p>
+      </div>
+    </div>
+    <div class="card" onclick="openModal(2)">
+      <img src="https://i.imgur.com/wDgDCXl.jpeg" alt="Batik Parang">
+      <div class="card-content">
+        <h3>Batik Parang</h3>
+        <p>Batik Parang adalah motif tertua dari Kerajaan Mataram dengan pola diagonal berulang seperti ombak...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kontak -->
+<section id="kontak">
+  <h2 class="section-title">Kontak Kami</h2>
+  <div class="kontak-wrap">
+    <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.5736292861343!2d112.62694727499857!3d-7.834526978749797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e78828eaf7fd0a1%3A0x358d263e4fb9db93!2sSMK%20Negeri%205%20Kota%20Malang!5e0!3m2!1sid!2sid!4v1690000000000"
+      allowfullscreen="" loading="lazy"></iframe>
+    <div class="kontak-info">
+      <h3>Hubungi Kami</h3>
+      <p><strong>Alamat:</strong>Jl. Terusan Ikan Piranha Atas No.50, Tunjungsekar, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142</p>
+      <p><strong>Telepon:</strong>0341 - 478195</p>
+      <p><strong>Email:</strong>info@smkn5malang.sch.id</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 Pameran Batik Indonesia
+</footer>
+
+<!-- Modal -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <img id="modal-img" src="" alt="">
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<script>
+const data=[
+  {
+    img:'https://i.imgur.com/FoQeVll.jpeg',
+    title:'Batik Bali',
+    desc:`Batik Bali lahir di Pulau Dewata dan memadukan mitologi Hindu, flora tropis, serta pola upacara adat. 
+    Perajin Bali mengadaptasi teknik Jawa sejak awal abad ke-20 sehingga tercipta gaya batik penuh warna dan kaya simbolisme.`
+  },
+  {
+    img:'https://i.imgur.com/L3rFcpd.jpeg',
+    title:'Batik Fauna',
+    desc:`Batik Fauna menonjolkan hewan Nusantara—harimau, rusa, burung eksotis—sebagai motif utama.`
+  },
+  {
+    img:'https://i.imgur.com/wDgDCXl.jpeg',
+    title:'Batik Parang',
+    desc:`Batik Parang adalah motif tertua dari Kerajaan Mataram dengan pola diagonal berulang seperti ombak.`
+  }
+];
+const modalBg=document.getElementById('modal-bg');
+const mImg=document.getElementById('modal-img');
+const mTitle=document.getElementById('modal-title');
+const mDesc=document.getElementById('modal-desc');
+
+function openModal(i){
+  mImg.src=data[i].img;
+  mTitle.textContent=data[i].title;
+  mDesc.textContent=data[i].desc;
+  modalBg.style.display='flex';
+}
+function closeModal(){ modalBg.style.display='none'; }
+</script>
+</body>
+</html>
